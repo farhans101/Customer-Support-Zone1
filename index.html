@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS — Ticket System</title>
+  <!-- tailwind css -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- font awsome cdn -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar section starts here -->
+  <nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        
+        
+        <div class="flex-shrink-0 text-xl font-bold text-gray-900">
+          CS — <span class="text-purple-700">Ticket System</span>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#" class="text-gray-600 hover:text-purple-700">Home</a>
+          <a href="#" class="text-gray-600 hover:text-purple-700">FAQ</a>
+          <a href="#" class="text-gray-600 hover:text-purple-700">Changelog</a>
+          <a href="#" class="text-gray-600 hover:text-purple-700">Blog</a>
+          <a href="#" class="text-gray-600 hover:text-purple-700">Download</a>
+          <a href="#" class="text-gray-600 hover:text-purple-700">Contact</a>
+          <a href="#"
+             class="ml-4 bg-gradient-to-r from-purple-500 to-purple-700 text-white px-4 py-2 rounded-lg shadow hover:opacity-90 bg-gradient-to-r from-[#632EE3] to-[#9F62F2]">
+            + New Ticket
+          </a>
+        </div>
+
+        <div class="md:hidden">
+          <button id="menu-btn" class="text-gray-600 focus:outline-none">
+            
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2">
+      <a href="#" class="block text-gray-600 hover:text-purple-700">Home</a>
+      <a href="#" class="block text-gray-600 hover:text-purple-700">FAQ</a>
+      <a href="#" class="block text-gray-600 hover:text-purple-700">Changelog</a>
+      <a href="#" class="block text-gray-600 hover:text-purple-700">Blog</a>
+      <a href="#" class="block text-gray-600 hover:text-purple-700">Download</a>
+      <a href="#" class="block text-gray-600 hover:text-purple-700">Contact</a>
+      <a href="#"
+         class="block bg-gradient-to-r from-purple-500 to-purple-700 text-white px-4 py-2 rounded-lg shadow hover:opacity-90">
+        + New Ticket
+      </a>
+    </div>
+</nav>
+<!-- main section starts here -->
+
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-6 md:mb-8 mx-4 md:mx-8 mt-[50px]">
+  
+  <div class="relative flex items-center justify-center text-white p-8 h-40 rounded-lg overflow-hidden bg-gradient-to-r from-[#632EE3] to-[#9F62F2]">
+
+    <img src="images/vector1.png" alt="In Progress Background" class="absolute top-0 right-0 w-28 opacity-30 pointer-events-none" />
+    
+    <div class="text-center relative z-10">
+      <h2 class="text-lg font-semibold">In-Progress</h2>
+      <p class="text-3xl font-bold">0</p>
+    </div>
+  </div>
+
+  <div class="relative flex items-center justify-center text-white p-8 h-40 rounded-lg overflow-hidden bg-gradient-to-r from-[#54CF68] to-[#00827A]">
+    <img src="images/vector1.png" alt="Resolved Background" class="absolute top-0 right-0 w-28 opacity-30 pointer-events-none" />
+    
+    <div class="text-center relative z-10">
+      <h2 class="text-lg font-semibold">Resolved</h2>
+      <p class="text-3xl font-bold">0</p>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mx-4 md:mx-8">
+  
+  <div class="md:col-span-2">
+    <h2 class="text-xl font-bold mb-4">Customer Tickets</h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Login Issues - Can't Access Account" data-status="Open">
+        <h3 class="font-semibold mb-2">Login Issues - Can't Access Account</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer is unable to log in to their account. They've tried resetting their password multiple times but still...</p>
+        <span class="px-3 py-1 text-xs rounded bg-green-100 text-green-700 font-semibold">Open</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Payment Failed - Card Declined" data-status="Open">
+        <h3 class="font-semibold mb-2">Payment Failed - Card Declined</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer attempted to pay using Visa ending 1234 but the payment keeps failing despite sufficient balance.</p>
+        <span class="px-3 py-1 text-xs rounded bg-green-100 text-green-700 font-semibold">Open</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Order Not Delivered" data-status="Pending">
+        <h3 class="font-semibold mb-2">Unable to Download Invoice</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer cannot download their January invoice from the billing section. The download button is...</p>
+        <span class="px-3 py-1 text-xs rounded bg-yellow-100 text-yellow-700 font-semibold">Pending</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Refund Request" data-status="Open">
+        <h3 class="font-semibold mb-2">Incorrect Billing Address</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer’s billing address shows a different city. They updated it but it still displays the old one.</p>
+        <span class="px-3 py-1 text-xs rounded bg-green-100 text-green-700 font-semibold">Open</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="App Crashing Frequently" data-status="In Progress">
+        <h3 class="font-semibold mb-2">App Crash on Launch</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer reports that the mobile app crashes immediately upon opening on Android 13.</p>
+        <span class="px-3 py-1 text-xs rounded bg-blue-100 text-blue-700 font-semibold">In Progress</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Email Verification Not Working" data-status="Open">
+        <h3 class="font-semibold mb-2">Refund Not Processed</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer requested a refund two weeks ago but has not received the amount yet.</p>
+        <span class="px-3 py-1 text-xs rounded bg-green-100 text-green-700 font-semibold">Open</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Incorrect Billing Amount" data-status="Pending">
+        <h3 class="font-semibold mb-2">Two-Factor Authentication Issue</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer is not receiving 2FA codes on their registered phone number.</p>
+        <span class="px-3 py-1 text-xs rounded bg-yellow-100 text-yellow-700 font-semibold">Pending</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Unable to Reset Password" data-status="Open">
+        <h3 class="font-semibold mb-2">Unable to Update Profile Picture</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer tries to upload a new profile picture but gets 'Upload failed' error.</p>
+        <span class="px-3 py-1 text-xs rounded bg-green-100 text-green-700 font-semibold">Open</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Late Delivery Complaint" data-status="Resolved">
+        <h3 class="font-semibold mb-2">Subscription Auto-Renewal</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer wants to enable auto-renewal for their subscription but the toggle is disabled.</p>
+        <span class="px-3 py-1 text-xs rounded bg-gray-200 text-gray-700 font-semibold">Resolved</span>
+      </div>
+
+      <div class="bg-white shadow p-5 rounded cursor-pointer ticket-card" data-title="Website Loading Slowly" data-status="In Progress">
+        <h3 class="font-semibold mb-2">Missing Order Confirmation Email</h3>
+        <p class="text-sm text-gray-600 mb-3">Customer placed an order but didn't receive a confirmation email even though payment succeeded.</p>
+        <span class="px-3 py-1 text-xs rounded bg-blue-100 text-blue-700 font-semibold">In Progress</span>
+      </div>
+
+    </div>
+  </div>
+  <div>
+    <h2 class="text-xl font-bold mb-4">Task Status</h2>
+    <div id="taskBox" class="bg-white shadow p-6 rounded">
+      <h3 class="font-semibold mb-2">Resolved Task</h3>
+      <p id="taskContent" class="text-gray-600">No resolved task yet.</p>
+    </div>
+  </div>
+</div>
+
+<!-- footer section starts here -->
+ 
+<footer class="bg-black text-gray-300 px-6 md:px-16 lg:px-24 py-12 mt-[50px]">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8">
+
+    <div>
+      <h2 class="text-white font-semibold text-lg mb-4">CS — Ticket System</h2>
+      <p class="text-sm leading-relaxed">
+        Lorem Ipsum is simply dummy text of the printing and typesetting industry. 
+        Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
+        when an unknown printer took a galley of type and scrambled it to make a type specimen book.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4">Company</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-orange-500">About Us</a></li>
+        <li><a href="#" class="hover:text-orange-500">Our Mission</a></li>
+        <li><a href="#" class="hover:text-orange-500">Contact Sales</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4">Services</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-orange-500">Products & Services</a></li>
+        <li><a href="#" class="hover:text-orange-500">Customer Stories</a></li>
+        <li><a href="#" class="hover:text-orange-500">Download Apps</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4">Information</h3>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#" class="hover:text-orange-500">Privacy Policy</a></li>
+        <li><a href="#" class="hover:text-orange-500">Terms & Conditions</a></li>
+        <li><a href="#" class="hover:text-orange-500">Join Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="text-white font-semibold mb-4">Social Links</h3>
+      <ul class="space-y-3 text-sm">
+        <li>
+          <a href="#" class="flex items-center space-x-2 hover:text-orange-500">
+            <i class="fa-brands fa-x-twitter"></i><span>@CS — Ticket System</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center space-x-2 hover:text-orange-500">
+            <i class="fa-brands fa-linkedin"></i><span>@CS — Ticket System</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center space-x-2 hover:text-orange-500">
+            <i class="fa-brands fa-facebook"></i><span>@CS — Ticket System</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:support@cst.com" class="flex items-center space-x-2 hover:text-orange-500">
+            <i class="fa-regular fa-envelope"></i><span>support@cst.com</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto mt-10 border-t border-gray-700 pt-6 text-center">
+    <p class="text-xs text-white-500">© 2025 CS — Ticket System. All rights reserved.</p>
+  </div>
+</footer>
+
+
+  <!-- Link JS file -->
+  <script src="java script/script.js"></script>
+</body>
+</html>
